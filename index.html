@@ -1,0 +1,1295 @@
+<!DOCTYPE html>
+<html lang="en" class="dark scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ABHINAV.AI | Abhinav Kumar — Artificial Intelligence & Machine Learning Portfolio</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts: Space Grotesk for futuristic headers & Inter for clean readability -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome for crisp iconography -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Space Grotesk', 'sans-serif'],
+                    },
+                    colors: {
+                        obsidian: '#05070e',
+                        surface: '#0b0f1d',
+                        cyanNeon: '#00f5d4',
+                        violetNeon: '#8b5cf6',
+                        magentaNeon: '#ec4899',
+                    },
+                    animation: {
+                        'blob': 'blob 12s infinite alternate',
+                        'pulse-slow': 'pulse 6s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                        'float': 'float 6s ease-in-out infinite',
+                    },
+                    keyframes: {
+                        blob: {
+                            '0%': { transform: 'translate(0px, 0px) scale(1)' },
+                            '33%': { transform: 'translate(40px, -60px) scale(1.15)' },
+                            '66%': { transform: 'translate(-30px, 30px) scale(0.9)' },
+                            '100%': { transform: 'translate(0px, 0px) scale(1)' },
+                        },
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0px)' },
+                            '50%': { transform: 'translateY(-12px)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Custom Vibrant Textures, Glassmorphism & Scroll Reveal Styles */
+        body {
+            background-color: #05070e;
+            color: #f8fafc;
+            overflow-x: hidden;
+        }
+
+        /* Subtle Cyber Grid + Noise Texture Overlay */
+        .bg-cyber-grid {
+            background-size: 44px 44px;
+            background-image: 
+                linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+        }
+
+        .noise-overlay {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 50;
+            opacity: 0.035;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+        }
+
+        /* Glassmorphic Card with Vibrant Neon Border Glow */
+        .glass-card {
+            background: rgba(13, 18, 36, 0.62);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.45);
+            transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .glass-card:hover {
+            border-color: rgba(0, 245, 212, 0.4);
+            box-shadow: 0 12px 40px -10px rgba(0, 245, 212, 0.2), 0 0 20px rgba(139, 92, 246, 0.15);
+            transform: translateY(-6px);
+        }
+
+        /* Gradient Text */
+        .text-gradient-neon {
+            background: linear-gradient(135deg, #00f5d4 0%, #8b5cf6 50%, #ec4899 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        /* SPA Page Transition Animations */
+        .page-section {
+            display: none;
+            opacity: 0;
+            transform: translateY(18px);
+            transition: opacity 0.55s cubic-bezier(0.16, 1, 0.3, 1), transform 0.55s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .page-section.active {
+            display: block;
+        }
+
+        .page-section.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Scroll Reveal Elements */
+        .reveal {
+            opacity: 0;
+            transform: translateY(28px);
+            transition: all 0.75s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .reveal.in-view {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #05070e;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: linear-gradient(180deg, #00f5d4, #8b5cf6);
+            border-radius: 9999px;
+        }
+
+        /* Typing Cursor */
+        .typing-cursor::after {
+            content: '|';
+            color: #00f5d4;
+            animation: blink 1s step-start infinite;
+        }
+        @keyframes blink {
+            50% { opacity: 0; }
+        }
+    </style>
+</head>
+<body class="bg-obsidian bg-cyber-grid min-h-screen flex flex-col justify-between selection:bg-cyanNeon selection:text-obsidian">
+
+    <!-- Subtle Film Grain Texture -->
+    <div class="noise-overlay"></div>
+
+    <!-- Ambient Vibrant Animated Mesh Orbs -->
+    <div class="fixed inset-0 overflow-hidden pointer-events-none z-0">
+        <div class="absolute -top-32 -left-32 w-96 h-96 bg-violetNeon/25 rounded-full blur-[120px] animate-blob"></div>
+        <div class="absolute top-1/3 -right-24 w-[28rem] h-[28rem] bg-cyanNeon/20 rounded-full blur-[130px] animate-blob" style="animation-delay: 2s;"></div>
+        <div class="absolute -bottom-32 left-1/3 w-96 h-96 bg-magentaNeon/20 rounded-full blur-[120px] animate-blob" style="animation-delay: 4s;"></div>
+    </div>
+
+    <!-- Interactive Neural Network Background Canvas -->
+    <canvas id="neuralCanvas" class="fixed inset-0 w-full h-full pointer-events-none z-0 opacity-60"></canvas>
+
+    <!-- Floating Glassmorphism Navigation Header -->
+    <header class="fixed top-4 left-0 right-0 z-40 px-4 sm:px-6">
+        <nav class="max-w-6xl mx-auto glass-card rounded-2xl px-4 sm:px-6 py-3 flex items-center justify-between border border-white/10">
+            <!-- Brand Logo -->
+            <button onclick="navigateTo('home')" class="flex items-center gap-3 text-left group focus:outline-none">
+                <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-cyanNeon via-violetNeon to-magentaNeon p-[2px] shadow-lg shadow-cyanNeon/20 group-hover:scale-105 transition-transform">
+                    <div class="w-full h-full bg-obsidian rounded-[10px] flex items-center justify-center">
+                        <i class="fa-solid fa-brain text-cyanNeon text-lg"></i>
+                    </div>
+                </div>
+                <div>
+                    <span class="font-display font-bold text-lg tracking-wider text-white">ABHINAV<span class="text-cyanNeon">.AI</span></span>
+                    <span class="block text-[10px] uppercase tracking-widest text-slate-400">Abhinav Kumar</span>
+                </div>
+            </button>
+
+            <!-- Desktop Multi-Page Navigation Links -->
+            <div class="hidden md:flex items-center gap-2 bg-white/5 p-1.5 rounded-xl border border-white/5">
+                <button onclick="navigateTo('home')" data-nav="home" class="nav-btn px-4 py-2 rounded-lg text-sm font-medium transition-all text-white bg-white/10 shadow-sm">
+                    <i class="fa-solid fa-house-signal mr-1.5 text-cyanNeon"></i> Overview
+                </button>
+                <button onclick="navigateTo('projects')" data-nav="projects" class="nav-btn px-4 py-2 rounded-lg text-sm font-medium transition-all text-slate-300 hover:text-white">
+                    <i class="fa-solid fa-microchip mr-1.5 text-violetNeon"></i> AI Projects
+                </button>
+                <button onclick="navigateTo('skills')" data-nav="skills" class="nav-btn px-4 py-2 rounded-lg text-sm font-medium transition-all text-slate-300 hover:text-white">
+                    <i class="fa-solid fa-layer-group mr-1.5 text-magentaNeon"></i> Tech & Skills
+                </button>
+                <button onclick="navigateTo('contact')" data-nav="contact" class="nav-btn px-4 py-2 rounded-lg text-sm font-medium transition-all text-slate-300 hover:text-white">
+                    <i class="fa-solid fa-paper-plane mr-1.5 text-cyanNeon"></i> About & Contact
+                </button>
+            </div>
+
+            <!-- CTA & Mobile Toggle -->
+            <div class="flex items-center gap-3">
+                <button onclick="navigateTo('contact')" class="hidden sm:inline-flex items-center gap-2 px-4 py-2 rounded-xl text-sm font-semibold bg-gradient-to-r from-cyanNeon to-violetNeon text-obsidian hover:opacity-90 transition-all shadow-lg shadow-cyanNeon/25">
+                    <span>Hire AI Lead</span>
+                    <i class="fa-solid fa-arrow-right text-xs"></i>
+                </button>
+                <button id="mobileMenuBtn" onclick="toggleMobileMenu()" class="md:hidden p-2.5 rounded-xl bg-white/5 border border-white/10 text-slate-200 hover:text-cyanNeon focus:outline-none" aria-label="Toggle Menu">
+                    <i class="fa-solid fa-bars text-lg"></i>
+                </button>
+            </div>
+        </nav>
+
+        <!-- Mobile Dropdown Drawer -->
+        <div id="mobileMenu" class="hidden md:hidden max-w-6xl mx-auto mt-2 glass-card rounded-2xl p-4 border border-white/10 flex-col gap-2">
+            <button onclick="navigateTo('home'); toggleMobileMenu()" data-nav="home" class="nav-btn w-full text-left px-4 py-3 rounded-xl text-sm font-medium text-white bg-white/10">
+                <i class="fa-solid fa-house-signal mr-2 text-cyanNeon"></i> Overview
+            </button>
+            <button onclick="navigateTo('projects'); toggleMobileMenu()" data-nav="projects" class="nav-btn w-full text-left px-4 py-3 rounded-xl text-sm font-medium text-slate-300 hover:bg-white/5">
+                <i class="fa-solid fa-microchip mr-2 text-violetNeon"></i> AI Projects
+            </button>
+            <button onclick="navigateTo('skills'); toggleMobileMenu()" data-nav="skills" class="nav-btn w-full text-left px-4 py-3 rounded-xl text-sm font-medium text-slate-300 hover:bg-white/5">
+                <i class="fa-solid fa-layer-group mr-2 text-magentaNeon"></i> Tech & Skills
+            </button>
+            <button onclick="navigateTo('contact'); toggleMobileMenu()" data-nav="contact" class="nav-btn w-full text-left px-4 py-3 rounded-xl text-sm font-medium text-slate-300 hover:bg-white/5">
+                <i class="fa-solid fa-paper-plane mr-2 text-cyanNeon"></i> About & Contact
+            </button>
+        </div>
+    </header>
+
+    <!-- MAIN MULTI-PAGE SPA CONTAINER -->
+    <main class="relative z-10 pt-28 pb-20 px-4 sm:px-6 max-w-6xl mx-auto w-full flex-grow">
+
+        <!-- =========================================================
+             PAGE 1: HOME / OVERVIEW
+        ========================================================== -->
+        <section id="page-home" class="page-section active visible">
+            <!-- Hero Section -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center py-6 lg:py-12">
+                <div class="lg:col-span-7 space-y-6">
+                    <div class="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-white/5 border border-cyanNeon/30 text-xs font-medium text-cyanNeon">
+                        <span class="w-2 h-2 rounded-full bg-cyanNeon animate-ping"></span>
+                        <span>Abhinav Kumar • AI Research & Enterprise Consulting</span>
+                    </div>
+
+                    <h1 class="font-display text-4xl sm:text-5xl lg:text-6xl font-bold leading-tight tracking-tight">
+                        Hi, I'm <span class="text-white">Abhinav Kumar</span> — Engineering Limitless <br>
+                        <span id="typewriterText" class="text-gradient-neon typing-cursor">Autonomous Agents</span>
+                    </h1>
+
+                    <p class="text-slate-300 text-base sm:text-lg max-w-2xl leading-relaxed">
+                        Welcome to <strong class="text-white">ABHINAV.AI</strong> — the neural engineering showcase of <strong class="text-cyanNeon">Abhinav Kumar</strong>, an AI Systems Architect & Machine Learning Engineer specializing in custom Large Language Models, real-time Computer Vision, and multimodal generative pipelines.
+                    </p>
+
+                    <div class="flex flex-wrap items-center gap-4 pt-2">
+                        <button onclick="navigateTo('projects')" class="px-6 py-3.5 rounded-xl font-semibold bg-gradient-to-r from-cyanNeon via-violetNeon to-magentaNeon text-white shadow-lg shadow-violetNeon/30 hover:scale-[1.03] transition-all flex items-center gap-2">
+                            <i class="fa-solid fa-rocket"></i>
+                            <span>Explore AI Projects</span>
+                        </button>
+                        <button onclick="navigateTo('skills')" class="px-6 py-3.5 rounded-xl font-semibold glass-card text-white hover:border-cyanNeon/50 transition-all flex items-center gap-2">
+                            <i class="fa-solid fa-code-branch text-cyanNeon"></i>
+                            <span>Inspect Tech Stack</span>
+                        </button>
+                    </div>
+
+                    <!-- Quick Telemetry Metrics -->
+                    <div class="grid grid-cols-3 gap-4 pt-6 border-t border-white/10">
+                        <div>
+                            <div class="font-display text-2xl sm:text-3xl font-bold text-white">28+</div>
+                            <div class="text-xs text-slate-400">Production AI Models</div>
+                        </div>
+                        <div>
+                            <div class="font-display text-2xl sm:text-3xl font-bold text-cyanNeon">99.4%</div>
+                            <div class="text-xs text-slate-400">Inference Uptime</div>
+                        </div>
+                        <div>
+                            <div class="font-display text-2xl sm:text-3xl font-bold text-magentaNeon">14M+</div>
+                            <div class="text-xs text-slate-400">Daily API Predictions</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Hero Visual Showcase Card -->
+                <div class="lg:col-span-5">
+                    <div class="relative group animate-float">
+                        <div class="absolute -inset-1 bg-gradient-to-r from-cyanNeon via-violetNeon to-magentaNeon rounded-3xl blur opacity-40 group-hover:opacity-75 transition duration-500"></div>
+                        <div class="relative glass-card rounded-3xl overflow-hidden border border-white/15">
+                            <img 
+                                src="https://images.unsplash.com/photo-1677442136019-21780ecad995?auto=format&fit=crop&w=900&q=80" 
+                                alt="Futuristic AI Neural Core Visualization" 
+                                onerror="this.src='https://placehold.co/800x600/0b0f1d/00f5d4?text=Neural+Core+AI'"
+                                class="w-full h-80 sm:h-96 object-cover object-center group-hover:scale-105 transition-transform duration-700"
+                            >
+                            <div class="absolute inset-0 bg-gradient-to-t from-obsidian via-obsidian/40 to-transparent"></div>
+                            <div class="absolute bottom-0 inset-x-0 p-6">
+                                <div class="flex items-center justify-between mb-2">
+                                    <span class="px-2.5 py-1 rounded-md bg-cyanNeon/20 border border-cyanNeon/40 text-cyanNeon text-xs font-semibold">LIVE NEURAL ENGINE</span>
+                                    <span class="text-xs text-slate-300 font-mono">v4.2-Transformer</span>
+                                </div>
+                                <h3 class="font-display text-lg font-bold text-white">Multi-Modal Cognitive Architecture</h3>
+                                <p class="text-xs text-slate-300 mt-1">Sub-40ms latency vision-language reasoning deployed on edge GPU clusters.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Featured Capabilities Strip -->
+            <div class="mt-16 reveal">
+                <div class="flex items-center justify-between mb-8">
+                    <div>
+                        <h2 class="font-display text-2xl sm:text-3xl font-bold">Core AI Domains</h2>
+                        <p class="text-slate-400 text-sm mt-1">End-to-end research, fine-tuning, and scalable deployment.</p>
+                    </div>
+                    <button onclick="navigateTo('projects')" class="text-sm text-cyanNeon hover:underline flex items-center gap-1">
+                        View All Work <i class="fa-solid fa-arrow-right text-xs"></i>
+                    </button>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                    <div class="glass-card rounded-2xl p-6 space-y-4">
+                        <div class="w-12 h-12 rounded-xl bg-cyanNeon/10 border border-cyanNeon/30 flex items-center justify-center text-cyanNeon text-xl">
+                            <i class="fa-solid fa-comments"></i>
+                        </div>
+                        <h3 class="font-display text-xl font-bold">Generative LLMs & RAG</h3>
+                        <p class="text-slate-400 text-sm leading-relaxed">
+                            Domain-adapted foundation models, hybrid vector-graph retrieval, and autonomous tool-calling agents with zero-hallucination guardrails.
+                        </p>
+                    </div>
+
+                    <div class="glass-card rounded-2xl p-6 space-y-4">
+                        <div class="w-12 h-12 rounded-xl bg-violetNeon/10 border border-violetNeon/30 flex items-center justify-center text-violetNeon text-xl">
+                            <i class="fa-solid fa-eye"></i>
+                        </div>
+                        <h3 class="font-display text-xl font-bold">Spatial Computer Vision</h3>
+                        <p class="text-slate-400 text-sm leading-relaxed">
+                            Real-time 3D object tracking, medical imaging segmentation, and edge-optimized TensorRT inference pipelines for robotics.
+                        </p>
+                    </div>
+
+                    <div class="glass-card rounded-2xl p-6 space-y-4">
+                        <div class="w-12 h-12 rounded-xl bg-magentaNeon/10 border border-magentaNeon/30 flex items-center justify-center text-magentaNeon text-xl">
+                            <i class="fa-solid fa-network-wired"></i>
+                        </div>
+                        <h3 class="font-display text-xl font-bold">Deep Reinforcement Learning</h3>
+                        <p class="text-slate-400 text-sm leading-relaxed">
+                            Multi-agent simulation environments, dynamic resource optimization, and adaptive control policies trained at scale.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- =========================================================
+             PAGE 2: AI PROJECTS SHOWCASE
+        ========================================================== -->
+        <section id="page-projects" class="page-section">
+            <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
+                <div>
+                    <span class="text-xs font-mono uppercase tracking-widest text-cyanNeon">Deployed Intelligence</span>
+                    <h1 class="font-display text-3xl sm:text-4xl font-bold mt-1">AI Projects & Research</h1>
+                    <p class="text-slate-400 text-sm sm:text-base mt-2 max-w-xl">
+                        Filter through production machine learning architectures, open-source neural frameworks, and interactive demos.
+                    </p>
+                </div>
+
+                <!-- Interactive Category Filter Pills -->
+                <div class="flex flex-wrap gap-2" id="projectFilters">
+                    <button onclick="filterProjects('all')" data-filter="all" class="filter-btn active px-4 py-2 rounded-xl text-xs font-semibold bg-gradient-to-r from-cyanNeon to-violetNeon text-obsidian transition-all">
+                        All Systems (6)
+                    </button>
+                    <button onclick="filterProjects('llm')" data-filter="llm" class="filter-btn px-4 py-2 rounded-xl text-xs font-semibold glass-card text-slate-300 hover:text-white transition-all">
+                        LLMs & Agents
+                    </button>
+                    <button onclick="filterProjects('vision')" data-filter="vision" class="filter-btn px-4 py-2 rounded-xl text-xs font-semibold glass-card text-slate-300 hover:text-white transition-all">
+                        Computer Vision
+                    </button>
+                    <button onclick="filterProjects('genai')" data-filter="genai" class="filter-btn px-4 py-2 rounded-xl text-xs font-semibold glass-card text-slate-300 hover:text-white transition-all">
+                        Generative Media
+                    </button>
+                    <button onclick="filterProjects('rl')" data-filter="rl" class="filter-btn px-4 py-2 rounded-xl text-xs font-semibold glass-card text-slate-300 hover:text-white transition-all">
+                        Reinforcement Learning
+                    </button>
+                </div>
+            </div>
+
+            <!-- Dynamic Projects Grid -->
+            <div id="projectsGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Populated dynamically via JavaScript for rich interactivity & modal inspection -->
+            </div>
+        </section>
+
+        <!-- =========================================================
+             PAGE 3: SKILLS & TECH STACK
+        ========================================================== -->
+        <section id="page-skills" class="page-section">
+            <div class="mb-10">
+                <span class="text-xs font-mono uppercase tracking-widest text-magentaNeon">Technical Arsenal</span>
+                <h1 class="font-display text-3xl sm:text-4xl font-bold mt-1">AI Architecture & Stack</h1>
+                <p class="text-slate-400 text-sm sm:text-base mt-2 max-w-2xl">
+                    Full-stack proficiency spanning mathematical modeling, distributed GPU training, and low-latency cloud/edge inference.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+                <!-- Left Column: Animated Proficiency Bars -->
+                <div class="lg:col-span-7 space-y-6">
+                    <div class="glass-card rounded-2xl p-6 sm:p-8 space-y-6">
+                        <h3 class="font-display text-xl font-bold flex items-center gap-2">
+                            <i class="fa-solid fa-sliders text-cyanNeon"></i> Core AI & ML Competencies
+                        </h3>
+
+                        <div class="space-y-5" id="skillBarsContainer">
+                            <!-- Skill 1 -->
+                            <div>
+                                <div class="flex justify-between text-sm font-medium mb-1.5">
+                                    <span>PyTorch, CUDA & Distributed Training (FSDP / DeepSpeed)</span>
+                                    <span class="text-cyanNeon font-mono">96%</span>
+                                </div>
+                                <div class="w-full h-2.5 bg-white/10 rounded-full overflow-hidden">
+                                    <div class="skill-bar-fill h-full bg-gradient-to-r from-cyanNeon to-violetNeon rounded-full transition-all duration-1000" style="width: 0%" data-width="96%"></div>
+                                </div>
+                            </div>
+
+                            <!-- Skill 2 -->
+                            <div>
+                                <div class="flex justify-between text-sm font-medium mb-1.5">
+                                    <span>LLM Fine-Tuning (LoRA/QLoRA), RLHF & GraphRAG Pipelines</span>
+                                    <span class="text-violetNeon font-mono">94%</span>
+                                </div>
+                                <div class="w-full h-2.5 bg-white/10 rounded-full overflow-hidden">
+                                    <div class="skill-bar-fill h-full bg-gradient-to-r from-violetNeon to-magentaNeon rounded-full transition-all duration-1000" style="width: 0%" data-width="94%"></div>
+                                </div>
+                            </div>
+
+                            <!-- Skill 3 -->
+                            <div>
+                                <div class="flex justify-between text-sm font-medium mb-1.5">
+                                    <span>Computer Vision (YOLOv9, ViT, Diffusion, TensorRT)</span>
+                                    <span class="text-magentaNeon font-mono">91%</span>
+                                </div>
+                                <div class="w-full h-2.5 bg-white/10 rounded-full overflow-hidden">
+                                    <div class="skill-bar-fill h-full bg-gradient-to-r from-magentaNeon to-cyanNeon rounded-full transition-all duration-1000" style="width: 0%" data-width="91%"></div>
+                                </div>
+                            </div>
+
+                            <!-- Skill 4 -->
+                            <div>
+                                <div class="flex justify-between text-sm font-medium mb-1.5">
+                                    <span>MLOps, vLLM Inference Serving, Kubernetes & Triton</span>
+                                    <span class="text-cyanNeon font-mono">89%</span>
+                                </div>
+                                <div class="w-full h-2.5 bg-white/10 rounded-full overflow-hidden">
+                                    <div class="skill-bar-fill h-full bg-gradient-to-r from-cyanNeon to-emerald-400 rounded-full transition-all duration-1000" style="width: 0%" data-width="89%"></div>
+                                </div>
+                            </div>
+
+                            <!-- Skill 5 -->
+                            <div>
+                                <div class="flex justify-between text-sm font-medium mb-1.5">
+                                    <span>Deep Reinforcement Learning & Autonomous Simulation</span>
+                                    <span class="text-violetNeon font-mono">85%</span>
+                                </div>
+                                <div class="w-full h-2.5 bg-white/10 rounded-full overflow-hidden">
+                                    <div class="skill-bar-fill h-full bg-gradient-to-r from-violetNeon to-cyanNeon rounded-full transition-all duration-1000" style="width: 0%" data-width="85%"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Ecosystem Tool Badges -->
+                    <div class="glass-card rounded-2xl p-6 sm:p-8">
+                        <h3 class="font-display text-lg font-bold mb-4">Frameworks, Vector DBs & Cloud Infrastructure</h3>
+                        <div class="flex flex-wrap gap-2.5">
+                            <span class="px-3.5 py-1.5 rounded-lg bg-white/5 border border-white/10 text-xs font-medium text-cyanNeon">Python 3.12</span>
+                            <span class="px-3.5 py-1.5 rounded-lg bg-white/5 border border-white/10 text-xs font-medium text-white">PyTorch 2.x</span>
+                            <span class="px-3.5 py-1.5 rounded-lg bg-white/5 border border-white/10 text-xs font-medium text-violetNeon">HuggingFace Transformers</span>
+                            <span class="px-3.5 py-1.5 rounded-lg bg-white/5 border border-white/10 text-xs font-medium text-white">LangGraph & LlamaIndex</span>
+                            <span class="px-3.5 py-1.5 rounded-lg bg-white/5 border border-white/10 text-xs font-medium text-magentaNeon">Qdrant & Pinecone</span>
+                            <span class="px-3.5 py-1.5 rounded-lg bg-white/5 border border-white/10 text-xs font-medium text-white">NVIDIA TensorRT-LLM</span>
+                            <span class="px-3.5 py-1.5 rounded-lg bg-white/5 border border-white/10 text-xs font-medium text-cyanNeon">ONNX Runtime</span>
+                            <span class="px-3.5 py-1.5 rounded-lg bg-white/5 border border-white/10 text-xs font-medium text-white">FastAPI & Ray Serve</span>
+                            <span class="px-3.5 py-1.5 rounded-lg bg-white/5 border border-white/10 text-xs font-medium text-violetNeon">Docker & Kubernetes</span>
+                            <span class="px-3.5 py-1.5 rounded-lg bg-white/5 border border-white/10 text-xs font-medium text-white">AWS SageMaker / GCP Vertex</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Column: Interactive SVG Capability Radar & Visual Card -->
+                <div class="lg:col-span-5 space-y-6">
+                    <div class="glass-card rounded-2xl p-6 flex flex-col items-center justify-center text-center">
+                        <h3 class="font-display text-lg font-bold mb-2">Neural Competency Radar</h3>
+                        <p class="text-xs text-slate-400 mb-4">Balanced research-to-production engineering profile</p>
+                        
+                        <!-- Custom Neon SVG Radar Chart -->
+                        <svg viewBox="0 0 300 300" class="w-64 h-64 overflow-visible">
+                            <!-- Radar Concentric Polygons -->
+                            <polygon points="150,30 254,90 254,210 150,270 46,210 46,90" fill="none" stroke="rgba(255,255,255,0.1)" stroke-width="1"/>
+                            <polygon points="150,60 228,105 228,195 150,240 72,195 72,105" fill="none" stroke="rgba(255,255,255,0.08)" stroke-width="1"/>
+                            <polygon points="150,90 202,120 202,180 150,210 98,180 98,120" fill="none" stroke="rgba(255,255,255,0.06)" stroke-width="1"/>
+                            
+                            <!-- Axis Lines -->
+                            <line x1="150" y1="30" x2="150" y2="270" stroke="rgba(255,255,255,0.08)" />
+                            <line x1="46" y1="90" x2="254" y2="210" stroke="rgba(255,255,255,0.08)" />
+                            <line x1="254" y1="90" x2="46" y2="210" stroke="rgba(255,255,255,0.08)" />
+
+                            <!-- Skill Data Polygon -->
+                            <defs>
+                                <linearGradient id="radarGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                                    <stop offset="0%" stop-color="#00f5d4" stop-opacity="0.45"/>
+                                    <stop offset="50%" stop-color="#8b5cf6" stop-opacity="0.45"/>
+                                    <stop offset="100%" stop-color="#ec4899" stop-opacity="0.45"/>
+                                </linearGradient>
+                            </defs>
+                            <polygon points="150,36 245,95 238,200 150,255 60,198 58,96" fill="url(#radarGrad)" stroke="#00f5d4" stroke-width="2.5"/>
+
+                            <!-- Data Points -->
+                            <circle cx="150" cy="36" r="4" fill="#00f5d4"/>
+                            <circle cx="245" cy="95" r="4" fill="#8b5cf6"/>
+                            <circle cx="238" cy="200" r="4" fill="#ec4899"/>
+                            <circle cx="150" cy="255" r="4" fill="#00f5d4"/>
+                            <circle cx="60" cy="198" r="4" fill="#8b5cf6"/>
+                            <circle cx="58" cy="96" r="4" fill="#ec4899"/>
+
+                            <!-- Labels -->
+                            <text x="150" y="18" fill="#f8fafc" font-size="11" font-weight="600" text-anchor="middle">LLMs / NLP</text>
+                            <text x="268" y="90" fill="#f8fafc" font-size="11" font-weight="600" text-anchor="start">Vision</text>
+                            <text x="268" y="215" fill="#f8fafc" font-size="11" font-weight="600" text-anchor="start">MLOps</text>
+                            <text x="150" y="290" fill="#f8fafc" font-size="11" font-weight="600" text-anchor="middle">GenAI</text>
+                            <text x="32" y="215" fill="#f8fafc" font-size="11" font-weight="600" text-anchor="end">RL / Agents</text>
+                            <text x="32" y="90" fill="#f8fafc" font-size="11" font-weight="600" text-anchor="end">Math / Theory</text>
+                        </svg>
+                    </div>
+
+                    <!-- Hardware & Research Card -->
+                    <div class="glass-card rounded-2xl overflow-hidden relative">
+                        <img 
+                            src="https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=800&q=80" 
+                            alt="GPU Hardware Cluster" 
+                            onerror="this.src='https://placehold.co/800x400/0b0f1d/8b5cf6?text=GPU+Compute+Cluster'"
+                            class="w-full h-44 object-cover opacity-70"
+                        >
+                        <div class="p-5">
+                            <span class="text-xs font-mono text-cyanNeon">BENCHMARK & PUBLICATIONS</span>
+                            <h4 class="font-display font-bold text-base mt-1">3x Faster Token Generation via Custom Triton Kernels</h4>
+                            <p class="text-xs text-slate-400 mt-1">Authored open-source quantization benchmarks cited by 400+ AI developers.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- =========================================================
+             PAGE 4: ABOUT & CONTACT
+        ========================================================== -->
+        <section id="page-contact" class="page-section">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+                <!-- Left Bio & Journey with Satoru Gojo Inspired Profile Avatar -->
+                <div class="lg:col-span-5 space-y-6">
+                    <div class="glass-card rounded-3xl p-6 sm:p-8 space-y-6 relative overflow-hidden">
+                        <!-- Ambient Hollow Purple / Limitless Cyan Glow Behind Avatar -->
+                        <div class="absolute -top-12 -right-12 w-44 h-44 bg-violetNeon/25 rounded-full blur-3xl pointer-events-none"></div>
+                        <div class="absolute top-12 -left-12 w-40 h-40 bg-cyanNeon/20 rounded-full blur-3xl pointer-events-none"></div>
+
+                        <div class="flex flex-col sm:flex-row items-center sm:items-center gap-5 text-center sm:text-left">
+                            <!-- Custom High-Detail Satoru Gojo Anime-Inspired SVG Avatar with Limitless Aura -->
+                            <div class="relative group shrink-0">
+                                <!-- Outer Rotating Hollow Purple + Six Eyes Neon Ring -->
+                                <div class="absolute -inset-1.5 rounded-full bg-gradient-to-tr from-cyanNeon via-violetNeon to-magentaNeon opacity-85 blur-sm group-hover:opacity-100 group-hover:blur transition-all duration-500 animate-pulse-slow"></div>
+                                <div class="relative w-28 h-28 rounded-full p-[3px] bg-gradient-to-tr from-cyanNeon via-violetNeon to-magentaNeon shadow-xl shadow-cyanNeon/30">
+                                    <div class="w-full h-full rounded-full bg-[#070b19] overflow-hidden flex items-center justify-center relative">
+                                        <svg viewBox="0 0 220 220" class="w-full h-full" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Abhinav Kumar - Satoru Gojo Inspired AI Architect Avatar">
+                                            <defs>
+                                                <radialGradient id="limitlessBg" cx="50%" cy="40%" r="60%">
+                                                    <stop offset="0%" stop-color="#1e1b4b"/>
+                                                    <stop offset="55%" stop-color="#090d1f"/>
+                                                    <stop offset="100%" stop-color="#03050c"/>
+                                                </radialGradient>
+                                                <linearGradient id="gojoHair" x1="0%" y1="0%" x2="100%" y2="100%">
+                                                    <stop offset="0%" stop-color="#ffffff"/>
+                                                    <stop offset="60%" stop-color="#e2e8f0"/>
+                                                    <stop offset="100%" stop-color="#94a3b8"/>
+                                                </linearGradient>
+                                                <linearGradient id="gojoUniform" x1="0%" y1="0%" x2="0%" y2="100%">
+                                                    <stop offset="0%" stop-color="#1e293b"/>
+                                                    <stop offset="100%" stop-color="#05070e"/>
+                                                </linearGradient>
+                                                <linearGradient id="sixEyesGlow" x1="0%" y1="0%" x2="100%" y2="0%">
+                                                    <stop offset="0%" stop-color="#00f5d4"/>
+                                                    <stop offset="50%" stop-color="#38bdf8"/>
+                                                    <stop offset="100%" stop-color="#a855f7"/>
+                                                </linearGradient>
+                                                <filter id="neonAura" x="-30%" y="-30%" width="160%" height="160%">
+                                                    <feGaussianBlur stdDeviation="3.5" result="blur"/>
+                                                    <feMerge>
+                                                        <feMergeNode in="blur"/>
+                                                        <feMergeNode in="SourceGraphic"/>
+                                                    </feMerge>
+                                                </filter>
+                                            </defs>
+
+                                            <!-- Cosmic Limitless Background -->
+                                            <rect width="220" height="220" fill="url(#limitlessBg)"/>
+
+                                            <!-- Energy Particles (Blue Lapse & Red Reversal -> Hollow Purple) -->
+                                            <circle cx="34" cy="48" r="14" fill="#00f5d4" opacity="0.22" filter="url(#neonAura)"/>
+                                            <circle cx="186" cy="52" r="15" fill="#ec4899" opacity="0.24" filter="url(#neonAura)"/>
+                                            <circle cx="110" cy="30" r="22" fill="#8b5cf6" opacity="0.2" filter="url(#neonAura)"/>
+
+                                            <!-- Subtle Infinity Orbit Rings -->
+                                            <ellipse cx="110" cy="112" rx="88" ry="34" transform="rotate(-18 110 112)" fill="none" stroke="#00f5d4" stroke-width="1" stroke-dasharray="6 6" opacity="0.45"/>
+                                            <ellipse cx="110" cy="112" rx="88" ry="34" transform="rotate(18 110 112)" fill="none" stroke="#a855f7" stroke-width="1" stroke-dasharray="6 6" opacity="0.45"/>
+
+                                            <!-- Jujutsu High Dark High-Collar Coat -->
+                                            <path d="M42 220 C46 176, 68 162, 110 162 C152 162, 174 176, 178 220 Z" fill="url(#gojoUniform)" stroke="#334155" stroke-width="1.5"/>
+                                            <!-- High Collar -->
+                                            <path d="M74 156 L82 186 L110 192 L138 186 L146 156 L132 150 L110 166 L88 150 Z" fill="#090d1a" stroke="#475569" stroke-width="1.2"/>
+                                            <!-- Signature Gold Swirl Button -->
+                                            <circle cx="110" cy="177" r="4.5" fill="#fbbf24" stroke="#b45309" stroke-width="1"/>
+
+                                            <!-- Neck -->
+                                            <path d="M95 140 L95 164 L125 164 L125 140 Z" fill="#f1d5c5"/>
+                                            <path d="M95 142 Q110 153 125 142 L125 150 Q110 158 95 150 Z" fill="#d8b4a0"/>
+
+                                            <!-- Jaw & Face Silhouette -->
+                                            <path d="M74 96 C74 130, 92 148, 110 150 C128 148, 146 130, 146 96 C146 70, 130 58, 110 58 C90 58, 74 70, 74 96 Z" fill="#fae5d8"/>
+
+                                            <!-- Confident Smirk -->
+                                            <path d="M100 131 Q111 136 121 129" fill="none" stroke="#7c584c" stroke-width="2" stroke-linecap="round"/>
+
+                                            <!-- Sleek Black Blindfold with Six Eyes Cyan/Violet Energy Seep -->
+                                            <path d="M71 86 Q110 92 149 86 L148 109 Q110 115 72 109 Z" fill="#05070e" stroke="#1e293b" stroke-width="1.2"/>
+                                            <!-- Subtle Glowing Six Eyes Aura Through Blindfold -->
+                                            <ellipse cx="94" cy="98" rx="9" ry="3.2" fill="url(#sixEyesGlow)" opacity="0.85" filter="url(#neonAura)"/>
+                                            <ellipse cx="126" cy="98" rx="9" ry="3.2" fill="url(#sixEyesGlow)" opacity="0.85" filter="url(#neonAura)"/>
+                                            <circle cx="94" cy="98" r="2" fill="#ffffff"/>
+                                            <circle cx="126" cy="98" r="2" fill="#ffffff"/>
+
+                                            <!-- Iconic Spiky Gravity-Defying Silver-White Hair -->
+                                            <path d="M68 92 
+                                                     L54 68 L70 64 L58 40 L80 46 L78 20 L98 34 L110 12 L122 34 L142 20 L140 46 L162 40 L150 64 L166 68 L152 92 
+                                                     L146 76 L136 86 L128 66 L118 85 L110 62 L102 85 L92 66 L84 86 L74 76 Z" 
+                                                  fill="url(#gojoHair)" stroke="#cbd5e1" stroke-width="1" stroke-linejoin="round"/>
+                                            <!-- Hair Highlight Strands -->
+                                            <path d="M84 44 L96 66 M110 24 L110 56 M136 44 L124 66" stroke="#ffffff" stroke-width="1.5" stroke-linecap="round" opacity="0.8"/>
+                                        </svg>
+                                    </div>
+                                </div>
+                                <!-- Online Limitless Status Badge -->
+                                <span class="absolute -bottom-1 right-1 px-2 py-0.5 rounded-full bg-obsidian border border-cyanNeon text-[9px] font-mono font-bold text-cyanNeon shadow-md">
+                                    SIX EYES
+                                </span>
+                            </div>
+
+                            <div>
+                                <div class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-violetNeon/15 border border-violetNeon/30 text-[10px] font-mono text-violetNeon mb-1.5">
+                                    <i class="fa-solid fa-infinity"></i> LIMITLESS AI ARCHITECT
+                                </div>
+                                <h2 class="font-display text-2xl sm:text-3xl font-bold text-white tracking-tight">Abhinav Kumar</h2>
+                                <p class="text-cyanNeon text-sm font-medium mt-0.5">AI Architect & Machine Learning Engineer</p>
+                                <p class="text-xs text-slate-400 mt-1"><i class="fa-solid fa-location-dot mr-1 text-magentaNeon"></i> India • Available Worldwide</p>
+                            </div>
+                        </div>
+
+                        <p class="text-slate-300 text-sm leading-relaxed">
+                            I'm <strong class="text-white">Abhinav Kumar</strong> — an AI Systems Architect passionate about pushing the boundaries of neural computation. From domain-specialized Large Language Models to sub-millisecond Computer Vision pipelines, I engineer intelligent systems built for limitless scale.
+                        </p>
+
+                        <!-- Career Milestones -->
+                        <div class="space-y-4 pt-2 border-t border-white/10">
+                            <div class="flex gap-3">
+                                <div class="w-2.5 h-2.5 rounded-full bg-cyanNeon mt-1.5 shrink-0"></div>
+                                <div>
+                                    <h4 class="text-sm font-bold text-white">Principal AI Architect — ABHINAV.AI Labs</h4>
+                                    <span class="text-xs text-slate-400">2024 – Present • Autonomous Agents & Foundation Models</span>
+                                </div>
+                            </div>
+                            <div class="flex gap-3">
+                                <div class="w-2.5 h-2.5 rounded-full bg-violetNeon mt-1.5 shrink-0"></div>
+                                <div>
+                                    <h4 class="text-sm font-bold text-white">Senior Machine Learning Engineer — NeuralEdge Systems</h4>
+                                    <span class="text-xs text-slate-400">2021 – 2024 • Real-Time Edge Vision & MLOps</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Social Links -->
+                        <div class="flex flex-wrap items-center gap-3 pt-2">
+                            <a href="#github" onclick="showToast('Opening GitHub Profile (@abhinav-kumar-ai)...'); return false;" class="w-10 h-10 rounded-xl glass-card flex items-center justify-center text-slate-300 hover:text-cyanNeon transition-colors" aria-label="GitHub">
+                                <i class="fa-brands fa-github text-lg"></i>
+                            </a>
+                            <a href="#linkedin" onclick="showToast('Opening LinkedIn Profile (Abhinav Kumar)...'); return false;" class="w-10 h-10 rounded-xl glass-card flex items-center justify-center text-slate-300 hover:text-violetNeon transition-colors" aria-label="LinkedIn">
+                                <i class="fa-brands fa-linkedin-in text-lg"></i>
+                            </a>
+                            <a href="#huggingface" onclick="showToast('Opening HuggingFace Hub (@abhinavkumar)...'); return false;" class="w-10 h-10 rounded-xl glass-card flex items-center justify-center text-slate-300 hover:text-magentaNeon transition-colors" aria-label="HuggingFace">
+                                <i class="fa-solid fa-robot text-lg"></i>
+                            </a>
+                            <button onclick="copyEmail()" class="ml-auto px-3.5 py-2 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-xs font-mono text-cyanNeon flex items-center gap-2 transition-all">
+                                <i class="fa-regular fa-copy"></i> Abhinav11nov11@gmail.com
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Interactive Collaboration Form -->
+                <div class="lg:col-span-7">
+                    <div class="glass-card rounded-3xl p-6 sm:p-8">
+                        <span class="text-xs font-mono uppercase tracking-widest text-cyanNeon">Initiate Transmission</span>
+                        <h2 class="font-display text-2xl sm:text-3xl font-bold mt-1">Collaborate with Abhinav Kumar</h2>
+                        <p class="text-slate-400 text-sm mt-2 mb-6">
+                            Have an AI product idea, custom LLM pipeline, or research collaboration? Send a direct brief straight to <span class="text-cyanNeon font-mono">Abhinav11nov11@gmail.com</span> below.
+                        </p>
+
+                        <form id="contactForm" onsubmit="handleContactSubmit(event)" class="space-y-5">
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                                <div>
+                                    <label for="senderName" class="block text-xs font-medium text-slate-300 mb-1.5">Your Name</label>
+                                    <input id="senderName" name="name" type="text" required placeholder="e.g. Rohan Sharma" class="w-full px-4 py-3 rounded-xl bg-white/5 border border-white/10 text-white placeholder-slate-500 text-sm focus:outline-none focus:border-cyanNeon transition-colors">
+                                </div>
+                                <div>
+                                    <label for="senderEmail" class="block text-xs font-medium text-slate-300 mb-1.5">Email Address</label>
+                                    <input id="senderEmail" name="email" type="email" required placeholder="you@company.ai" class="w-full px-4 py-3 rounded-xl bg-white/5 border border-white/10 text-white placeholder-slate-500 text-sm focus:outline-none focus:border-cyanNeon transition-colors">
+                                </div>
+                            </div>
+
+                            <div>
+                                <label for="inquiryScope" class="block text-xs font-medium text-slate-300 mb-1.5">Project Scope / Subject</label>
+                                <select id="inquiryScope" name="scope" class="w-full px-4 py-3 rounded-xl bg-[#0d1224] border border-white/10 text-white text-sm focus:outline-none focus:border-cyanNeon transition-colors">
+                                    <option value="Custom LLM / Enterprise RAG Architecture">Custom LLM / Enterprise RAG Architecture</option>
+                                    <option value="Computer Vision & Edge AI Deployment">Computer Vision & Edge AI Deployment</option>
+                                    <option value="Generative AI Web / Mobile Application">Generative AI Web / Mobile Application</option>
+                                    <option value="AI Advisory & Technical Architecture Audit">AI Advisory & Technical Architecture Audit</option>
+                                </select>
+                            </div>
+
+                            <div>
+                                <label for="senderMessage" class="block text-xs font-medium text-slate-300 mb-1.5">Project Brief & Goals</label>
+                                <textarea id="senderMessage" name="message" rows="4" required placeholder="Hi Abhinav, let's discuss building an AI solution..." class="w-full px-4 py-3 rounded-xl bg-white/5 border border-white/10 text-white placeholder-slate-500 text-sm focus:outline-none focus:border-cyanNeon transition-colors"></textarea>
+                            </div>
+
+                            <button id="contactSubmitBtn" type="submit" class="w-full py-3.5 rounded-xl font-semibold bg-gradient-to-r from-cyanNeon via-violetNeon to-magentaNeon text-white shadow-lg shadow-violetNeon/25 hover:opacity-95 transition-all flex items-center justify-center gap-2 disabled:opacity-60 disabled:cursor-not-allowed">
+                                <i class="fa-solid fa-paper-plane"></i>
+                                <span>Send Message to Abhinav11nov11@gmail.com</span>
+                            </button>
+                        </form>
+
+                        <!-- Dynamic Transmission Status Panel -->
+                        <div id="transmissionStatus" class="hidden mt-5 rounded-2xl p-4 border border-cyanNeon/40 bg-cyanNeon/10 text-xs text-slate-200 space-y-1.5">
+                            <div class="flex items-center gap-2 font-semibold text-cyanNeon">
+                                <i class="fa-solid fa-satellite-dish"></i>
+                                <span id="transmissionStatusTitle">Neural Packet Transmitted</span>
+                            </div>
+                            <p id="transmissionStatusBody" class="text-slate-300 leading-relaxed"></p>
+                        </div>
+
+                        <!-- Direct Mail App & Copy Utilities -->
+                        <div class="mt-5 pt-4 border-t border-white/10 flex flex-wrap items-center justify-between gap-3">
+                            <span class="text-[11px] text-slate-400">Prefer your default email client?</span>
+                            <div class="flex flex-wrap items-center gap-2">
+                                <button type="button" onclick="openDirectMailApp()" class="px-3.5 py-2 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-xs font-medium text-violetNeon hover:text-white flex items-center gap-2 transition-all">
+                                    <i class="fa-solid fa-envelope-open-text"></i> Open in Mail App (mailto:)
+                                </button>
+                                <button type="button" onclick="copyEmail()" class="px-3.5 py-2 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-xs font-mono text-cyanNeon hover:text-white flex items-center gap-2 transition-all">
+                                    <i class="fa-regular fa-copy"></i> Copy Email (Abhinav11nov11@gmail.com)
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- =========================================================
+         PROJECT DETAIL MODAL (Interactive Inspection)
+    ========================================================== -->
+    <div id="projectModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-obsidian/80 backdrop-blur-md">
+        <div class="glass-card rounded-3xl max-w-2xl w-full overflow-hidden border border-cyanNeon/30 shadow-2xl transform transition-all">
+            <div class="relative h-56 sm:h-64">
+                <img id="modalImage" src="" alt="Project Preview" class="w-full h-full object-cover">
+                <div class="absolute inset-0 bg-gradient-to-t from-[#0d1224] via-transparent to-transparent"></div>
+                <button onclick="closeProjectModal()" class="absolute top-4 right-4 w-10 h-10 rounded-full bg-obsidian/70 border border-white/15 text-white hover:text-cyanNeon flex items-center justify-center transition-colors">
+                    <i class="fa-solid fa-xmark text-lg"></i>
+                </button>
+                <span id="modalCategory" class="absolute bottom-4 left-6 px-3 py-1 rounded-lg bg-cyanNeon/20 border border-cyanNeon/40 text-cyanNeon text-xs font-semibold"></span>
+            </div>
+            <div class="p-6 sm:p-8 space-y-4">
+                <h3 id="modalTitle" class="font-display text-2xl font-bold text-white"></h3>
+                <p id="modalDescription" class="text-slate-300 text-sm leading-relaxed"></p>
+                
+                <div class="bg-white/5 rounded-2xl p-4 border border-white/10">
+                    <div class="text-xs font-mono text-cyanNeon mb-1">ARCHITECTURE & BENCHMARKS</div>
+                    <p id="modalMetrics" class="text-xs text-slate-300 leading-relaxed"></p>
+                </div>
+
+                <div id="modalTags" class="flex flex-wrap gap-2 pt-1"></div>
+
+                <div class="flex items-center justify-end gap-3 pt-4 border-t border-white/10">
+                    <button onclick="closeProjectModal()" class="px-4 py-2 rounded-xl text-xs font-semibold bg-white/10 hover:bg-white/15 text-white transition-colors">
+                        Close Preview
+                    </button>
+                    <button onclick="showToast('Launching interactive sandbox environment...'); closeProjectModal();" class="px-5 py-2 rounded-xl text-xs font-semibold bg-gradient-to-r from-cyanNeon to-violetNeon text-obsidian hover:opacity-90 transition-all flex items-center gap-2">
+                        <i class="fa-solid fa-terminal"></i> Live Model Demo
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Custom Non-Intrusive Toast Notification -->
+    <div id="toastBox" class="fixed bottom-6 right-6 z-50 translate-y-20 opacity-0 pointer-events-none transition-all duration-300">
+        <div class="glass-card px-5 py-3.5 rounded-2xl border border-cyanNeon/40 flex items-center gap-3 shadow-xl">
+            <i class="fa-solid fa-circle-check text-cyanNeon text-lg"></i>
+            <span id="toastMessage" class="text-sm font-medium text-white">Action completed</span>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="relative z-10 border-t border-white/10 bg-obsidian/60 backdrop-blur-md py-6 px-4 sm:px-6">
+        <div class="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-400">
+            <div class="flex items-center gap-2">
+                <span class="w-2 h-2 rounded-full bg-cyanNeon"></span>
+                <span>© 2026 ABHINAV.AI — Designed & Engineered by Abhinav Kumar</span>
+            </div>
+            <div class="flex items-center gap-5">
+                <button onclick="navigateTo('home')" class="hover:text-cyanNeon transition-colors">Overview</button>
+                <button onclick="navigateTo('projects')" class="hover:text-cyanNeon transition-colors">Projects</button>
+                <button onclick="navigateTo('skills')" class="hover:text-cyanNeon transition-colors">Skills</button>
+                <button onclick="navigateTo('contact')" class="hover:text-cyanNeon transition-colors">Contact</button>
+            </div>
+        </div>
+    </footer>
+
+    <!-- =========================================================
+         JAVASCRIPT: SPA ROUTING, NEURAL CANVAS & INTERACTIVITY
+    ========================================================== -->
+    <script>
+        // 1. Curated AI Projects Data with High-Res Unsplash Imagery
+        const aiProjects = [
+            {
+                id: 1,
+                title: "AetherRAG Enterprise Knowledge Engine",
+                category: "llm",
+                categoryLabel: "LLMs & Autonomous Agents",
+                image: "https://images.unsplash.com/photo-1620712943543-bcc4688e7485?auto=format&fit=crop&w=800&q=80",
+                summary: "Hybrid Knowledge-Graph + Vector RAG pipeline capable of reasoning across 10M+ technical PDFs with verifiable inline citations.",
+                metrics: "Reduced hallucination rate by 84% using cross-encoder reranking and self-reflective LangGraph verification loops. Sub-420ms TTFT.",
+                tags: ["Llama-3-70B", "Qdrant", "LangGraph", "vLLM"]
+            },
+            {
+                id: 2,
+                title: "SpectraVision 3D Autonomous Perception",
+                category: "vision",
+                categoryLabel: "Computer Vision",
+                image: "https://images.unsplash.com/photo-1561557944-6e7860d1a7eb?auto=format&fit=crop&w=800&q=80",
+                summary: "Real-time multi-camera depth estimation and kinematic obstacle tracking engineered for warehouse robotics on NVIDIA Jetson Orin.",
+                metrics: "Achieved 118 FPS with INT8 TensorRT quantization while maintaining 94.7% mAP across low-light industrial environments.",
+                tags: ["PyTorch", "TensorRT", "YOLOv9", "CUDA C++"]
+            },
+            {
+                id: 3,
+                title: "SynthWave Diffusion Studio",
+                category: "genai",
+                categoryLabel: "Generative Media",
+                image: "https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?auto=format&fit=crop&w=800&q=80",
+                summary: "Fine-tuned Latent Diffusion & ControlNet pipeline generating brand-consistent 4K product renders and PBR material textures.",
+                metrics: "4-step LCM distillation cut generation time from 14s to 0.8s per frame on A100 GPUs.",
+                tags: ["SDXL", "ControlNet", "LoRA", "FastAPI"]
+            },
+            {
+                id: 4,
+                title: "GridPulse Multi-Agent Energy Optimizer",
+                category: "rl",
+                categoryLabel: "Reinforcement Learning",
+                image: "https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=800&q=80",
+                summary: "Proximal Policy Optimization (PPO) agents dynamically balancing renewable microgrid storage and peak compute load scheduling.",
+                metrics: "Delivered 22.4% reduction in data center cooling and power overhead across 6 months of shadow-mode deployment.",
+                tags: ["Ray RLlib", "PyTorch", "Gymnasium", "Time-Series"]
+            },
+            {
+                id: 5,
+                title: "BioFold Protein Interaction Predictor",
+                category: "llm",
+                categoryLabel: "LLMs & Scientific AI",
+                image: "https://images.unsplash.com/photo-1532187863486-abf9dbad1b69?auto=format&fit=crop&w=800&q=80",
+                summary: "Geometric deep learning transformer predicting molecular binding affinity for accelerated therapeutic drug discovery.",
+                metrics: "Trained on 2.5M structural complexes; ranked top 3% in internal binding affinity benchmarks.",
+                tags: ["Equivariant GNN", "ESM-2", "DeepSpeed", "BioPython"]
+            },
+            {
+                id: 6,
+                title: "VoxNeural Real-Time Speech Translator",
+                category: "genai",
+                categoryLabel: "Multimodal Audio AI",
+                image: "https://images.unsplash.com/photo-1550751827-4bd374c3f58b?auto=format&fit=crop&w=800&q=80",
+                summary: "Zero-shot voice cloning and streaming duplex translation preserving speaker emotion and cadence across 16 languages.",
+                metrics: "End-to-end streaming audio latency under 310ms via custom WebSocket chunked inference.",
+                tags: ["Whisper-Large", "Flow-Matching TTS", "WebRTC", "ONNX"]
+            }
+        ];
+
+        // 2. Render Projects Grid with Staggered Entrance
+        function renderProjects(filter = 'all') {
+            const grid = document.getElementById('projectsGrid');
+            if (!grid) return;
+
+            const filtered = filter === 'all' 
+                ? aiProjects 
+                : aiProjects.filter(p => p.category === filter);
+
+            grid.innerHTML = filtered.map((project, idx) => `
+                <article onclick="openProjectModal(${project.id})" style="animation-delay: ${idx * 80}ms" class="glass-card rounded-2xl overflow-hidden cursor-pointer group flex flex-col justify-between animate-[fadeIn_0.5s_ease_forwards]">
+                    <div>
+                        <div class="relative h-48 overflow-hidden">
+                            <img 
+                                src="${project.image}" 
+                                alt="${project.title}" 
+                                onerror="this.src='https://placehold.co/600x400/0b0f1d/00f5d4?text=AI+Project'"
+                                class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700"
+                            >
+                            <div class="absolute inset-0 bg-gradient-to-t from-[#0d1224] via-transparent to-transparent"></div>
+                            <span class="absolute top-3 left-3 px-2.5 py-1 rounded-lg bg-obsidian/75 backdrop-blur-md border border-white/10 text-[11px] font-semibold text-cyanNeon">
+                                ${project.categoryLabel}
+                            </span>
+                        </div>
+                        <div class="p-5 space-y-2.5">
+                            <h3 class="font-display text-lg font-bold text-white group-hover:text-cyanNeon transition-colors">
+                                ${project.title}
+                            </h3>
+                            <p class="text-slate-400 text-xs leading-relaxed line-clamp-3">
+                                ${project.summary}
+                            </p>
+                        </div>
+                    </div>
+                    <div class="px-5 pb-5 pt-2 flex items-center justify-between border-t border-white/5">
+                        <div class="flex flex-wrap gap-1.5">
+                            ${project.tags.slice(0, 2).map(tag => `<span class="px-2 py-0.5 rounded bg-white/5 text-[10px] font-mono text-slate-300">${tag}</span>`).join('')}
+                        </div>
+                        <span class="text-xs font-semibold text-violetNeon group-hover:translate-x-1 transition-transform flex items-center gap-1">
+                            Inspect <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
+                        </span>
+                    </div>
+                </article>
+            `).join('');
+        }
+
+        // Filter Handler
+        function filterProjects(category) {
+            document.querySelectorAll('.filter-btn').forEach(btn => {
+                if (btn.dataset.filter === category) {
+                    btn.className = 'filter-btn active px-4 py-2 rounded-xl text-xs font-semibold bg-gradient-to-r from-cyanNeon to-violetNeon text-obsidian transition-all';
+                } else {
+                    btn.className = 'filter-btn px-4 py-2 rounded-xl text-xs font-semibold glass-card text-slate-300 hover:text-white transition-all';
+                }
+            });
+            renderProjects(category);
+        }
+
+        // 3. Multi-Page SPA Navigation Controller
+        function navigateTo(pageId) {
+            // Update active nav buttons
+            document.querySelectorAll('.nav-btn').forEach(btn => {
+                if (btn.dataset.nav === pageId) {
+                    btn.classList.add('text-white', 'bg-white/10', 'shadow-sm');
+                    btn.classList.remove('text-slate-300');
+                } else {
+                    btn.classList.remove('text-white', 'bg-white/10', 'shadow-sm');
+                    btn.classList.add('text-slate-300');
+                }
+            });
+
+            // Switch visible section smoothly
+            document.querySelectorAll('.page-section').forEach(sec => {
+                sec.classList.remove('active', 'visible');
+            });
+
+            const target = document.getElementById(`page-${pageId}`);
+            if (target) {
+                target.classList.add('active');
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+                requestAnimationFrame(() => {
+                    setTimeout(() => target.classList.add('visible'), 30);
+                });
+
+                // Trigger skill bars animation when entering Skills page
+                if (pageId === 'skills') {
+                    setTimeout(() => {
+                        document.querySelectorAll('.skill-bar-fill').forEach(bar => {
+                            bar.style.width = bar.dataset.width;
+                        });
+                    }, 200);
+                }
+            }
+        }
+
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobileMenu');
+            menu.classList.toggle('hidden');
+            menu.classList.toggle('flex');
+        }
+
+        // 4. Project Inspection Modal
+        function openProjectModal(id) {
+            const project = aiProjects.find(p => p.id === id);
+            if (!project) return;
+
+            document.getElementById('modalImage').src = project.image;
+            document.getElementById('modalCategory').textContent = project.categoryLabel;
+            document.getElementById('modalTitle').textContent = project.title;
+            document.getElementById('modalDescription').textContent = project.summary;
+            document.getElementById('modalMetrics').textContent = project.metrics;
+            document.getElementById('modalTags').innerHTML = project.tags.map(t => 
+                `<span class="px-3 py-1 rounded-lg bg-white/5 border border-white/10 text-xs font-mono text-cyanNeon">${t}</span>`
+            ).join('');
+
+            const modal = document.getElementById('projectModal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeProjectModal() {
+            const modal = document.getElementById('projectModal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        // Close modal on outside click
+        document.getElementById('projectModal').addEventListener('click', (e) => {
+            if (e.target.id === 'projectModal') closeProjectModal();
+        });
+
+        // 5. Typewriter Effect in Hero Section
+        const phrases = [
+            "Autonomous Agents",
+            "Vision Transformers",
+            "Generative Pipelines",
+            "Neural Architectures"
+        ];
+        let phraseIdx = 0, charIdx = 0, isDeleting = false;
+
+        function runTypewriter() {
+            const el = document.getElementById('typewriterText');
+            if (!el) return;
+            const currentPhrase = phrases[phraseIdx];
+
+            if (isDeleting) {
+                el.textContent = currentPhrase.substring(0, charIdx - 1);
+                charIdx--;
+            } else {
+                el.textContent = currentPhrase.substring(0, charIdx + 1);
+                charIdx++;
+            }
+
+            let speed = isDeleting ? 45 : 85;
+            if (!isDeleting && charIdx === currentPhrase.length) {
+                speed = 2000;
+                isDeleting = true;
+            } else if (isDeleting && charIdx === 0) {
+                isDeleting = false;
+                phraseIdx = (phraseIdx + 1) % phrases.length;
+                speed = 350;
+            }
+            setTimeout(runTypewriter, speed);
+        }
+
+        // 6. Scroll Reveal Observer
+        const revealObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('in-view');
+                }
+            });
+        }, { threshold: 0.12 });
+
+        document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
+
+        // 7. Toast & Clipboard Utilities
+        function showToast(msg) {
+            const box = document.getElementById('toastBox');
+            document.getElementById('toastMessage').textContent = msg;
+            box.classList.remove('translate-y-20', 'opacity-0');
+            setTimeout(() => {
+                box.classList.add('translate-y-20', 'opacity-0');
+            }, 3200);
+        }
+
+        function copyEmail() {
+            const targetEmail = 'Abhinav11nov11@gmail.com';
+            const tempInput = document.createElement('input');
+            tempInput.value = targetEmail;
+            document.body.appendChild(tempInput);
+            tempInput.select();
+            document.execCommand('copy');
+            document.body.removeChild(tempInput);
+            showToast(`Email copied to clipboard: ${targetEmail}`);
+        }
+
+        function buildMailtoUrl(name, email, scope, message) {
+            const targetEmail = 'Abhinav11nov11@gmail.com';
+            const subject = encodeURIComponent(`AI Portfolio Inquiry from ${name || 'Visitor'} - ${scope}`);
+            const body = encodeURIComponent(
+                `Hello Abhinav Kumar,\n\n` +
+                `Name: ${name || 'Not specified'}\n` +
+                `Reply-To Email: ${email || 'Not specified'}\n` +
+                `Project Scope: ${scope}\n\n` +
+                `Message:\n${message || ''}\n\n` +
+                `Sent via ABHINAV.AI Portfolio`
+            );
+            return `mailto:${targetEmail}?subject=${subject}&body=${body}`;
+        }
+
+        function openDirectMailApp() {
+            const name = document.getElementById('senderName')?.value.trim() || '';
+            const email = document.getElementById('senderEmail')?.value.trim() || '';
+            const scope = document.getElementById('inquiryScope')?.value || 'AI Collaboration';
+            const message = document.getElementById('senderMessage')?.value.trim() || '';
+            const mailtoUrl = buildMailtoUrl(name, email, scope, message);
+            window.location.href = mailtoUrl;
+            showToast('Opening your Mail App addressed to Abhinav11nov11@gmail.com...');
+        }
+
+        async function handleContactSubmit(e) {
+            e.preventDefault();
+            const targetEmail = 'Abhinav11nov11@gmail.com';
+            const form = e.target;
+            const submitBtn = document.getElementById('contactSubmitBtn');
+            const statusBox = document.getElementById('transmissionStatus');
+            const statusTitle = document.getElementById('transmissionStatusTitle');
+            const statusBody = document.getElementById('transmissionStatusBody');
+
+            const name = document.getElementById('senderName').value.trim();
+            const email = document.getElementById('senderEmail').value.trim();
+            const scope = document.getElementById('inquiryScope').value;
+            const message = document.getElementById('senderMessage').value.trim();
+            const subjectLine = `AI Portfolio Inquiry from ${name} - ${scope}`;
+
+            const originalBtnHTML = submitBtn.innerHTML;
+            submitBtn.disabled = true;
+            submitBtn.innerHTML = `<i class="fa-solid fa-circle-notch fa-spin"></i><span>Transmitting Neural Packet...</span>`;
+
+            // Seamless fallback when opened directly via local file:// protocol
+            if (window.location.protocol === 'file:') {
+                const mailtoUrl = buildMailtoUrl(name, email, scope, message);
+                statusBox.classList.remove('hidden');
+                statusTitle.textContent = 'Local Environment Detected — Launching Mail App';
+                statusBody.innerHTML = `Opening your default email client pre-addressed to <strong class="text-cyanNeon">${targetEmail}</strong>. For background silent delivery without opening a mail app, host this file on any web server (e.g. GitHub Pages, Vercel, Netlify).`;
+                showToast(`Opening mail client for ${targetEmail}...`);
+                window.location.href = mailtoUrl;
+                submitBtn.disabled = false;
+                submitBtn.innerHTML = originalBtnHTML;
+                return;
+            }
+
+            try {
+                const response = await fetch(`https://formsubmit.co/ajax/${targetEmail}`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'Accept': 'application/json'
+                    },
+                    body: JSON.stringify({
+                        name: name,
+                        email: email,
+                        _subject: subjectLine,
+                        scope: scope,
+                        message: message,
+                        _captcha: 'false'
+                    })
+                });
+
+                const result = await response.json();
+
+                if (response.ok && (result.success === 'true' || result.success === true)) {
+                    statusBox.classList.remove('hidden');
+                    statusTitle.textContent = `Message Delivered to ${targetEmail}`;
+                    statusBody.innerHTML = `Your inquiry has been transmitted directly to <strong class="text-cyanNeon">${targetEmail}</strong>. <em>(Note: If this is the very first submission from this domain, check ${targetEmail} once to click FormSubmit's one-time activation link.)</em>`;
+                    showToast(`Message transmitted to ${targetEmail}!`);
+                    form.reset();
+                } else {
+                    throw new Error(result.message || 'Endpoint returned non-success status');
+                }
+            } catch (error) {
+                // Automatic mailto: fallback if network/CORS blocks AJAX request
+                const mailtoUrl = buildMailtoUrl(name, email, scope, message);
+                statusBox.classList.remove('hidden');
+                statusTitle.textContent = 'Direct Mail Client Fallback Triggered';
+                statusBody.innerHTML = `Direct network relay was restricted by the sandbox/network, so your message has been pre-filled for <strong class="text-cyanNeon">${targetEmail}</strong> in your Mail App.`;
+                showToast(`Redirecting to Mail App for ${targetEmail}...`);
+                window.location.href = mailtoUrl;
+            } finally {
+                submitBtn.disabled = false;
+                submitBtn.innerHTML = originalBtnHTML;
+            }
+        }
+
+        // 8. Interactive Neural Network Particle Canvas
+        const canvas = document.getElementById('neuralCanvas');
+        const ctx = canvas.getContext('2d');
+        let particles = [];
+        let mouse = { x: null, y: null };
+
+        function resizeCanvas() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        }
+        window.addEventListener('resize', resizeCanvas);
+        window.addEventListener('mousemove', (e) => {
+            mouse.x = e.x;
+            mouse.y = e.y;
+        });
+
+        class NodeParticle {
+            constructor() {
+                this.x = Math.random() * canvas.width;
+                this.y = Math.random() * canvas.height;
+                this.vx = (Math.random() - 0.5) * 0.55;
+                this.vy = (Math.random() - 0.5) * 0.55;
+                this.radius = Math.random() * 2 + 1;
+                this.color = Math.random() > 0.5 ? '#00f5d4' : '#8b5cf6';
+            }
+            update() {
+                this.x += this.vx;
+                this.y += this.vy;
+                if (this.x < 0 || this.x > canvas.width) this.vx *= -1;
+                if (this.y < 0 || this.y > canvas.height) this.vy *= -1;
+            }
+            draw() {
+                ctx.beginPath();
+                ctx.arc(this.x, this.y, this.radius, 0, Math.PI * 2);
+                ctx.fillStyle = this.color;
+                ctx.fill();
+            }
+        }
+
+        function initNeuralNet() {
+            resizeCanvas();
+            particles = [];
+            const count = Math.min(65, Math.floor((canvas.width * canvas.height) / 18000));
+            for (let i = 0; i < count; i++) {
+                particles.push(new NodeParticle());
+            }
+        }
+
+        function animateNeuralNet() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            for (let i = 0; i < particles.length; i++) {
+                particles[i].update();
+                particles[i].draw();
+
+                for (let j = i + 1; j < particles.length; j++) {
+                    const dx = particles[i].x - particles[j].x;
+                    const dy = particles[i].y - particles[j].y;
+                    const dist = Math.hypot(dx, dy);
+
+                    if (dist < 135) {
+                        ctx.beginPath();
+                        ctx.strokeStyle = `rgba(0, 245, 212, ${0.16 * (1 - dist / 135)})`;
+                        ctx.lineWidth = 0.8;
+                        ctx.moveTo(particles[i].x, particles[i].y);
+                        ctx.lineTo(particles[j].x, particles[j].y);
+                        ctx.stroke();
+                    }
+                }
+
+                // Interactive synapse connection to user cursor
+                if (mouse.x && mouse.y) {
+                    const mdx = particles[i].x - mouse.x;
+                    const mdy = particles[i].y - mouse.y;
+                    const mdist = Math.hypot(mdx, mdy);
+                    if (mdist < 160) {
+                        ctx.beginPath();
+                        ctx.strokeStyle = `rgba(236, 72, 153, ${0.35 * (1 - mdist / 160)})`;
+                        ctx.lineWidth = 1.1;
+                        ctx.moveTo(particles[i].x, particles[i].y);
+                        ctx.lineTo(mouse.x, mouse.y);
+                        ctx.stroke();
+                    }
+                }
+            }
+            requestAnimationFrame(animateNeuralNet);
+        }
+
+        // Initialize Application on Load
+        window.addEventListener('DOMContentLoaded', () => {
+            renderProjects('all');
+            runTypewriter();
+            initNeuralNet();
+            animateNeuralNet();
+        });
+    </script>
+</body>
+</html>
